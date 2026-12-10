@@ -197,6 +197,28 @@ class AppShellAndHardeningTest extends TestCase
         $this->get('/admin/password-reset/request')->assertOk();
     }
 
+    public function test_admin_can_save_sumup_key_in_technical_settings(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+
+        \Livewire\Livewire::test(\App\Filament\Pages\ManageTechnicalSettings::class)
+            ->fillForm(['sumup_token' => 'sup_sk_test1234abcd', 'sumup_merchant_code' => 'MABC1234'])
+            ->call('save')
+            ->assertHasNoFormErrors()
+            ->assertSee('endet auf …abcd');
+
+        $this->assertSame('sup_sk_test1234abcd', \App\Support\RuntimeConfig::values()['sumup_token']);
+        $this->assertSame('MABC1234', config('services.sumup.merchant_code'));
+
+        // Erneut speichern mit leerem Schlüsselfeld behält den Schlüssel.
+        \Livewire\Livewire::test(\App\Filament\Pages\ManageTechnicalSettings::class)
+            ->assertSee('endet auf …abcd')
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('sup_sk_test1234abcd', \App\Support\RuntimeConfig::values()['sumup_token']);
+    }
+
     public function test_checkout_pages_are_never_cached(): void
     {
         $cacheControl = (string) $this->get('/cart')->headers->get('Cache-Control');

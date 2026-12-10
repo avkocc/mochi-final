@@ -75,9 +75,15 @@ class ManageTechnicalSettings extends Page
 
     public function form(Schema $schema): Schema
     {
-        $stored = static fn (string $configKey): string => filled(config($configKey))
-            ? 'Ist gespeichert. Leer lassen, um den Wert zu behalten.'
-            : 'Noch nicht eingetragen.';
+        // Als Closure: wird bei jeder Anzeige neu ausgewertet – direkt nach dem Speichern steht also
+        // sofort „Ist gespeichert“ da (vorher blieb „Noch nicht eingetragen“ stehen, bis man neu lud).
+        $stored = static fn (string $configKey, string $prefix = ''): \Closure => static function () use ($configKey, $prefix): string {
+            $value = (string) config($configKey, '');
+
+            return $prefix.($value !== ''
+                ? '✓ Ist gespeichert (endet auf …'.mb_substr($value, -4).'). Aus Sicherheitsgründen wird der Wert nicht angezeigt. Leer lassen, um ihn zu behalten.'
+                : 'Noch nicht eingetragen.');
+        };
 
         return $schema->schema([
             Section::make('SumUp (Zahlung und Kasse)')
@@ -89,7 +95,8 @@ class ManageTechnicalSettings extends Page
                         ->revealable()
                         ->autocomplete('new-password')
                         ->maxLength(255)
-                        ->helperText('In SumUp: Einstellungen → Entwickler → API-Schlüssel. Der Schlüssel braucht auch die Berechtigung „sales.read“ für den Kassenabgleich. '.$stored('services.sumup.token')),
+                        ->placeholder(fn (): string => filled(config('services.sumup.token')) ? '•••••••••••• (gespeichert)' : 'sup_sk_…')
+                        ->helperText($stored('services.sumup.token', 'Der geheime Schlüssel aus SumUp (beginnt mit sup_sk_). ')),
                     Forms\Components\TextInput::make('sumup_merchant_code')
                         ->label('Händler-Code')
                         ->maxLength(30)
@@ -123,6 +130,7 @@ class ManageTechnicalSettings extends Page
                         ->revealable()
                         ->autocomplete('new-password')
                         ->maxLength(255)
+                        ->placeholder(fn (): string => filled(config('mail.mailers.smtp.password')) ? '•••••••••••• (gespeichert)' : '')
                         ->helperText($stored('mail.mailers.smtp.password')),
                     Forms\Components\TextInput::make('mail_from_address')
                         ->label('Absender-Adresse')
@@ -195,8 +203,13 @@ class ManageTechnicalSettings extends Page
         RuntimeConfig::apply();
         $this->fillForm();
 
+        $sumUpReady = filled(config('services.sumup.token')) && filled(config('services.sumup.merchant_code'));
+
         Notification::make()->success()->title('Gespeichert')
-            ->body('Die Einstellungen gelten ab sofort.')->send();
+            ->body($sumUpReady
+                ? 'SumUp-Schlüssel und Händler-Code sind hinterlegt. Jetzt oben „SumUp-Verbindung testen“ anklicken.'
+                : 'Die Einstellungen gelten ab sofort. Für SumUp fehlt noch '.(filled(config('services.sumup.token')) ? 'der Händler-Code.' : 'der API-Schlüssel.'))
+            ->send();
     }
 
     /**
