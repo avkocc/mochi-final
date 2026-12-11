@@ -1,7 +1,6 @@
 {{--
     Mobile App-Leiste (unter md). Eine Leiste für Shop- und CMS-Layout.
-    Der aktive Tab trägt die „Kartenhülle“ (Sleeve) — sie gleitet per View Transition
-    beim Seitenwechsel zum neuen Tab.
+    Der aktive Tab trägt die „Kartenhülle“ (Sleeve).
 --}}
 @php
     $tabs = [

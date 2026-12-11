@@ -1248,21 +1248,9 @@ body.lw-navigating-fast .nav-progress {
    App-Shell — fühlt sich auf Handy/Tablet wie eine native App an
    ========================================================================== */
 
-@view-transition {
-    navigation: auto;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation-duration: 160ms;
-    animation-timing-function: var(--mochi-ease-smooth);
-}
-
-/* Die Kartenhülle des aktiven Tabs gleitet beim Seitenwechsel zum neuen Tab. */
-::view-transition-group(app-tab-sleeve) {
-    animation-duration: 320ms;
-    animation-timing-function: var(--mochi-ease-smooth);
-}
+/* Bewusst KEINE View Transitions (@view-transition / view-transition-name):
+   Auf iPhones blieb der Seitenwechsel mitten in der Überblendung hängen – die Seite war dann
+   abgedunkelt und nahm keine Tipper mehr an. Ein Shop muss vor allem bedienbar sein. */
 
 @layer base {
     html {
@@ -1404,7 +1392,6 @@ html.is-standalone .mochi-header-glass {
     background: linear-gradient(165deg, rgb(255 122 31 / 0.2) 0%, rgb(255 181 71 / 0.04) 70%);
     box-shadow: 0 0 22px -8px rgb(255 122 31 / 0.65);
     transform: translate(-50%, -50%) rotate(-4deg);
-    view-transition-name: app-tab-sleeve;
     pointer-events: none;
 }
 
@@ -1442,10 +1429,6 @@ html.is-standalone .mochi-header-glass {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    @view-transition {
-        navigation: none;
-    }
-
     .app-tab,
     .app-tab-icon {
         transition: none;
@@ -1619,16 +1602,6 @@ html.is-standalone .mochi-header-glass {
     animation: none;
 }
 
-/* --- 2) Seitenwechsel: Kopf und Tab-Leiste bleiben stehen, Inhalt blendet weich über --- */
-
-#mochi-site-header {
-    view-transition-name: site-header;
-}
-
-.app-tabbar {
-    view-transition-name: app-tabbar;
-}
-
 @keyframes mochi-page-out {
     to {
         opacity: 0;
@@ -1642,18 +1615,6 @@ html.is-standalone .mochi-header-glass {
     }
 }
 
-::view-transition-old(root) {
-    animation: mochi-page-out 110ms var(--mochi-ease-smooth) both;
-}
-
-::view-transition-new(root) {
-    animation: mochi-page-in 260ms var(--mochi-ease-smooth) both;
-}
-
-::view-transition-group(site-header),
-::view-transition-group(app-tabbar) {
-    animation-duration: 0s;
-}
 
 /* --- 3) Abschnitte gleiten beim Scrollen sanft herein -------------------
    Rein per CSS an die Scroll-Position gekoppelt (kein JavaScript, kein Scroll-Listener).
@@ -1697,9 +1658,3 @@ main button,
     transform: scale(0.98);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-        animation: none;
-    }
-}
