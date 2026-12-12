@@ -28,11 +28,11 @@ jobs:
         run: |
           mkdir -p /tmp/report
           # Einmalig: gemeldete Sicherheitslücken in zwei Bibliotheken schließen und die Lock-Datei zurückschreiben.
-          composer update spomky-labs/pki-framework web-auth/webauthn-lib --with-all-dependencies --no-interaction --prefer-dist > /tmp/report/composer.txt 2>&1 || true
+          composer update --with-all-dependencies --no-interaction --prefer-dist > /tmp/report/composer.txt 2>&1 || true
           if ! git diff --quiet composer.lock; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add composer.lock && git commit -q -m "composer.lock: Sicherheitsupdates (pki-framework, webauthn-lib)" && git push -q origin HEAD:${GITHUB_REF_NAME} && echo "lock gepusht" >> /tmp/report/composer.txt
+            git add composer.lock && git commit -q -m "composer.lock: Sicherheitsupdates (Laravel, Guzzle u. a.)" && git push -q origin HEAD:${GITHUB_REF_NAME} && echo "lock gepusht" >> /tmp/report/composer.txt
           fi
           (composer audit 2>&1 || true) | tail -n 80 > /tmp/report/audit.txt
           npm ci --no-audit --no-fund > /dev/null 2>&1
