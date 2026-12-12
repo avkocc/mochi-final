@@ -1,6 +1,6 @@
 /**
  * App-Shell: macht den Shop auf Handy/Tablet/Desktop installierbar und app-artig.
- *  - registriert den Service Worker (nur Production-Build, nicht bei `npm run dev`)
+ *  - entfernt früher registrierte Service Worker (machten auf iPhones Probleme)
  *  - markiert <html> mit .is-standalone, wenn als installierte App geöffnet
  *  - merkt sich das Install-Event, damit ein Button `[data-app-install]` es auslösen kann
  */
@@ -13,12 +13,19 @@ export function initAppShell() {
         window.navigator.standalone === true;
     html.classList.toggle('is-standalone', standalone);
 
-    if ('serviceWorker' in navigator && import.meta.env.PROD && window.isSecureContext) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
-                /* Kein SW (z. B. privater Modus) — Seite funktioniert normal weiter. */
-            });
-        });
+    // Kein Service Worker mehr (siehe public/sw.js): früher registrierte Worker werden hier entfernt,
+    // damit sie auf keinem Gerät mehr Anfragen abfangen oder verzögern.
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker
+            .getRegistrations()
+            .then((registrations) => registrations.forEach((registration) => registration.unregister()))
+            .catch(() => {});
+        if ('caches' in window) {
+            caches
+                .keys()
+                .then((keys) => keys.filter((key) => key.startsWith('mochi-')).forEach((key) => caches.delete(key)))
+                .catch(() => {});
+        }
     }
 
     let deferredPrompt = null;

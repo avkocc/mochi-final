@@ -293,8 +293,10 @@
         </div>
     </div>
 
-    <div x-show="mobileFiltersOpen" x-transition.opacity class="drawer-backdrop lg:hidden" @click="mobileFiltersOpen = false"></div>
-    <aside x-show="mobileFiltersOpen" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full" class="drawer-panel drawer-panel-motion lg:hidden" x-cloak>
+    {{-- x-cloak + display:none sind Pflicht: ohne sie liegt die Abdunklung über der ganzen Seite, bis das
+         JavaScript gestartet ist – auf langsamen Verbindungen/iPhones wirkte der Shop dann „eingefroren“. --}}
+    <div x-show="mobileFiltersOpen" x-transition.opacity class="drawer-backdrop lg:hidden" @click="mobileFiltersOpen = false" style="display: none;" x-cloak></div>
+    <aside x-show="mobileFiltersOpen" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full" class="drawer-panel drawer-panel-motion lg:hidden" style="display: none;" x-cloak>
         <div class="flex items-center justify-between border-b border-white/10 px-4 py-4">
             <p class="text-sm font-semibold text-white">Filter</p>
             <button type="button" @click="mobileFiltersOpen = false" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-mochi-muted transition hover:bg-white/5 hover:text-white" aria-label="Schließen">✕</button>
