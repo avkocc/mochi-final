@@ -1616,28 +1616,6 @@ html.is-standalone .mochi-header-glass {
 }
 
 
-/* --- 3) Abschnitte gleiten beim Scrollen sanft herein -------------------
-   Rein per CSS an die Scroll-Position gekoppelt (kein JavaScript, kein Scroll-Listener).
-   Browser ohne Unterstützung zeigen die Inhalte einfach sofort. */
-
-@keyframes mochi-reveal {
-    from {
-        opacity: 0;
-        transform: translate3d(0, 22px, 0);
-    }
-}
-
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        main section + section,
-        main .mochi-collectible-card {
-            animation: mochi-reveal linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 38%;
-        }
-    }
-}
-
 /* --- 4) Kleinigkeiten, die sich „weich“ anfühlen ------------------------ */
 
 html {
@@ -1658,3 +1636,32 @@ main button,
     transform: scale(0.98);
 }
 
+
+/* --- 5) Keine CSS-Filter im Shop ----------------------------------------
+   Alle iPhone-Browser (WebKit) rechnen filter: blur()/drop-shadow() auf dem Prozessor, sobald
+   das Element keine eigene Grafikkarten-Ebene ist. Die großen Weichzeichner im Hintergrund
+   kosteten dort pro Bildaufbau mehrere Sekunden (gemessen in WebKit: Startseite 8,5 s → 0,25 s,
+   Shop 4,2 s → 0,19 s ohne Filter). Deshalb gilt hier ausnahmslos: kein filter.
+   Weiche Lichtflecken entstehen stattdessen aus Farbverläufen, die ohnehin ins Transparente laufen. */
+body *,
+body *::before,
+body *::after {
+    filter: none !important;
+}
+
+/* Hintergrund-Leuchten: der Verlauf selbst ist schon weich – nur etwas größer ziehen. */
+.mochi-orb-bloom {
+    transform: scale(1.55);
+}
+
+/* Die Pokéball-Aura war nur als Weichzeichner-Schimmer gedacht; ohne Filter wäre sie eine harte Scheibe. */
+.mochi-pokeball-anchor {
+    display: none !important;
+}
+
+.mochi-pokeball-face.mochi-orb-ball,
+.mochi-benefit-icon-metallic::before,
+.mochi-benefit-icon-metallic::after,
+.mochi-token-holo-sheen {
+    mix-blend-mode: normal;
+}

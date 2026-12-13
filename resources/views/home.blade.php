@@ -56,7 +56,7 @@
                             <p class="text-xs font-semibold text-mochi-accent">Shop-Highlight</p>
                             <div class="relative mx-auto mt-4 flex min-h-[16rem] items-center justify-center sm:min-h-[18rem]">
                                 <div
-                                    class="pointer-events-none absolute left-1/2 top-1/2 h-[min(92%,20rem)] w-[min(92%,20rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,180,90,0.5)_0%,rgba(255,122,31,0.28)_38%,transparent_70%)] blur-3xl"
+                                    class="pointer-events-none absolute left-1/2 top-1/2 h-[min(92%,20rem)] w-[min(92%,20rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,180,90,0.5)_0%,rgba(255,122,31,0.28)_38%,transparent_70%)]"
                                     aria-hidden="true"
                                 ></div>
                                 <div
@@ -72,7 +72,7 @@
                                         <img
                                             src="{{ $featuredProduct['image_url'] }}"
                                             alt=""
-                                            class="max-h-[min(22rem,52vh)] w-auto max-w-full object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)]"
+                                            class="max-h-[min(22rem,52vh)] w-auto max-w-full object-contain"
                                             loading="eager"
                                         >
                                     @elseif (! empty($featuredProduct['show_community_token_art']))

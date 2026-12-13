@@ -6,7 +6,7 @@
 @php
     $class = $compact
         ? 'h-10 w-10 sm:h-11 sm:w-11 shrink-0 text-mochi-coral'
-        : 'h-[4.5rem] w-[4.5rem] sm:h-24 sm:w-24 shrink-0 text-mochi-coral drop-shadow-[0_0_28px_rgba(255,122,31,0.35)]';
+        : 'h-[4.5rem] w-[4.5rem] sm:h-24 sm:w-24 shrink-0 text-mochi-coral';
 @endphp
 
 @switch($name)
