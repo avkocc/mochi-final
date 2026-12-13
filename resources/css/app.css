@@ -1647,6 +1647,9 @@ body *,
 body *::before,
 body *::after {
     filter: none !important;
+    /* Milchglas ebenfalls aus: 18 solche Flächen auf der Startseite kosteten in WebKit rund 40 % der Scroll-Zeit. */
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
 }
 
 /* Hintergrund-Leuchten: der Verlauf selbst ist schon weich – nur etwas größer ziehen. */
