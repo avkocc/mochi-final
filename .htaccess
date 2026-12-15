@@ -1,0 +1,26 @@
+# Mochi Cards auf normalem Webspace:
+# Der gesamte Ordner wird hochgeladen; ausgeliefert wird ausschließlich der Unterordner /public.
+# Alle anderen Dateien (.env, Datenbank, Programmcode) sind von außen nicht erreichbar.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Der Hochlade-Helfer liegt (nur während eines Updates) direkt im Hauptordner.
+    RewriteCond %{REQUEST_URI} !^/mochi-setup\.php$
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    # Ohne mod_rewrite lieber gar nichts ausliefern als interne Dateien.
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</IfModule>
+
+<FilesMatch "^\.env|\.sqlite$|^composer\.(json|lock)$|^artisan$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+Options -Indexes
