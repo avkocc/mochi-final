@@ -1,0 +1,80 @@
+
+   PASS  Tests\Feature\CheckoutRateLimitTest
+  ✓ place order rate limits even when turnstile fails                    0.16s  
+
+   PASS  Tests\Feature\CheckoutTurnstileTest
+  ✓ checkout shows turnstile when site key is configured                 0.03s  
+  ✓ checkout hides turnstile without site key                            0.02s  
+  ✓ place order requires turnstile in production when secret configured  0.05s  
+
+   PASS  Tests\Feature\CookieConsentTest
+  ✓ storefront includes cookie banner without optional third party asse… 0.03s  
+  ✓ contact page does not embed google maps before consent               0.02s  
+  ✓ admin area has no cookie banner                                      0.03s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                        0.03s  
+  ✓ events calendar and feed are reachable                               0.02s  
+  ✓ custom 404 page is shown                                             0.03s  
+
+   PASS  Tests\Feature\HttpsUrlGenerationTest
+  ✓ enforce https upgrades storage and asset base urls                   0.02s  
+  ✓ force https middleware redirects insecure requests                   0.02s  
+  ✓ url generator uses https after force scheme                          0.02s  
+
+   PASS  Tests\Feature\OrderInvoiceDownloadTest
+  ✓ admin can download order invoice pdf                                 0.02s  
+  ✓ non admin cannot download admin invoice                              0.02s  
+  ✓ signed checkout invoice route returns pdf                            0.02s  
+  ✓ unsigned checkout invoice route is rejected                          0.02s  
+  ✓ order success page shows invoice download link                       0.03s  
+
+   PASS  Tests\Feature\PaymentCheckoutReturnTest
+  ✓ unsigned payment return is rejected                                  0.02s  
+  ✓ only sumup is accepted as provider                                   0.03s  
+  ✓ sumup return does not expose success when unpaid                     2.04s  
+
+   PASS  Tests\Feature\RecurringEventServiceTest
+  ✓ weekly series expands child occurrences                              0.02s  
+  ✓ biweekly respects until and max occurrences                          0.02s  
+  ✓ sync future children updates content not dates                       0.02s  
+  ✓ public feed includes series children                                 0.02s  
+  ✓ deleting series root removes children                                0.02s  
+
+   PASS  Tests\Feature\StorefrontMaintenanceTest
+  ✓ shop is closed for visitors                                          0.02s  
+  ✓ admin login page and livewire endpoint stay reachable                0.03s  
+  ✓ admin can log in during maintenance                                  0.04s  
+  ✓ logged in admin still sees the shop                                  0.03s  
+
+   PASS  Tests\Feature\SumUpCheckoutRedirectTest
+  ✓ sumup checkout includes redirect url for hosted checkout             0.02s  
+  ✓ sumup return redirects to signed success page when paid              0.03s  
+  ✓ sumup return clears cart when paid                                   0.02s  
+  ✓ sumup return retries when checkout still pending                     0.53s  
+
+   PASS  Tests\Feature\SumUpOrderFlowTest
+  ✓ checkout offers only sumup                                           0.02s  
+  ✓ placing an order reserves stock adds shipping and redirects to sumu… 0.05s  
+  ✓ last item cannot be ordered twice                                    0.04s  
+  ✓ failed sumup checkout creation releases the reservation              0.05s  
+  ✓ webhook marks order paid assigns invoice number and sends mails      0.04s  
+  ✓ invoice pdf carries all mandatory details                            0.21s  
+  ✓ forged webhook cannot mark order paid                                0.03s  
+  ✓ checkout of another order or wrong amount is rejected                0.02s  
+  ✓ reconcile command releases abandoned orders and completes paid ones  0.04s  
+  ✓ late payment after release is still recorded as paid                 0.03s  
+  ✓ cancelling a paid order in admin restocks items                      0.02s  
+  ✓ invoice and success page exist only for paid orders                  0.04s  
+  ✓ invoice pdf view contains legal fields                               0.02s  
+
+   PASS  Tests\Feature\SumUpSalesSyncTest
+  ✓ first run only sets the starting point                               0.02s  
+  ✓ store sales reduce shop stock exactly once                           0.02s  
+  ✓ unknown store item becomes inactive draft                            0.02s  
+  ✓ store return puts item back and stock never goes negative            0.02s  
+  ✓ admin page and command work                                          0.06s  
+
+  Tests:    86 passed (348 assertions)
+  Duration: 7.25s
+
