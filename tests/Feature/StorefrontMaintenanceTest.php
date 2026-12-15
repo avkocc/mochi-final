@@ -28,7 +28,10 @@ class StorefrontMaintenanceTest extends TestCase
     {
         $this->get('/admin/login')->assertOk();
 
-        $endpoint = parse_url(route('livewire.update'), PHP_URL_PATH);
+        $route = collect(app('router')->getRoutes()->getRoutes())
+            ->first(fn ($r) => str_starts_with($r->uri(), 'livewire') && str_ends_with($r->uri(), '/update'));
+        $this->assertNotNull($route, 'Livewire-Update-Route nicht gefunden');
+        $endpoint = '/'.$route->uri();
         $response = $this->postJson($endpoint, ['components' => []]);
         $this->assertNotSame(503, $response->getStatusCode(), 'Livewire-Endpunkt darf im Wartungsmodus nicht gesperrt sein ('.$endpoint.')');
     }
