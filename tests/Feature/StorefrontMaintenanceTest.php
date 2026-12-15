@@ -1,0 +1,52 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Filament\Pages\Auth\Login;
+use App\Models\Setting;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
+use Tests\TestCase;
+
+class StorefrontMaintenanceTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Setting::set('storefront_maintenance', true, 'boolean');
+    }
+
+    public function test_shop_is_closed_for_visitors(): void
+    {
+        $this->get('/shop')->assertStatus(503);
+    }
+
+    public function test_admin_login_page_and_livewire_endpoint_stay_reachable(): void
+    {
+        $this->get('/admin/login')->assertOk();
+
+        $endpoint = parse_url(route('livewire.update'), PHP_URL_PATH);
+        $response = $this->postJson($endpoint, ['components' => []]);
+        $this->assertNotSame(503, $response->getStatusCode(), 'Livewire-Endpunkt darf im Wartungsmodus nicht gesperrt sein ('.$endpoint.')');
+    }
+
+    public function test_admin_can_log_in_during_maintenance(): void
+    {
+        $admin = User::factory()->admin()->create(['password' => bcrypt('geheim-12345')]);
+
+        Livewire::test(Login::class)
+            ->fillForm(['email' => $admin->email, 'password' => 'geheim-12345'])
+            ->call('authenticate')
+            ->assertHasNoFormErrors();
+
+        $this->assertAuthenticatedAs($admin);
+    }
+
+    public function test_logged_in_admin_still_sees_the_shop(): void
+    {
+        $this->actingAs(User::factory()->admin()->create())->get('/shop')->assertOk();
+    }
+}
