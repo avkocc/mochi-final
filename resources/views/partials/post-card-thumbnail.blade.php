@@ -62,12 +62,12 @@
         );"
         ></div>
         <div
-            class="pointer-events-none absolute -right-6 -top-10 h-28 w-28 rounded-full opacity-40 blur-2xl"
+            class="pointer-events-none absolute -right-6 -top-10 h-28 w-28 rounded-full opacity-40"
             style="background: radial-gradient(circle, {{ $g2 }} 0%, transparent 70%);"
         ></div>
         <div class="absolute inset-0 flex items-center justify-center">
             <span
-                class="font-display text-4xl font-black tabular-nums text-white/90 drop-shadow-[0_0_24px_rgba(0,0,0,0.65)]"
+                class="font-display text-4xl font-black tabular-nums text-white/90 [text-shadow:0_2px_18px_rgba(0,0,0,0.65)]"
                 aria-hidden="true"
             >
                 {{ strtoupper(\Illuminate\Support\Str::substr($post->title, 0, 1)) }}

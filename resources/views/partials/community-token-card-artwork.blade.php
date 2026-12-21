@@ -1,6 +1,6 @@
 {{-- „Artist Proof“ / Speyer Community Token — stilisiert, ohne Markenlogos. --}}
 <svg
-    class="relative z-0 h-auto w-full max-w-[min(100%,17.5rem)] drop-shadow-[0_24px_56px_rgba(0,0,0,0.6)]"
+    class="relative z-0 h-auto w-full max-w-[min(100%,17.5rem)] rounded-[1.1rem] shadow-[0_24px_56px_rgba(0,0,0,0.6)]"
     viewBox="0 0 360 504"
     xmlns="http://www.w3.org/2000/svg"
     role="img"

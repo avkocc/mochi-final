@@ -13,7 +13,7 @@
                 href="{{ $insta }}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="{{ $padClass }} {{ $ringOffset }} rounded-lg text-white/70 transition duration-300 hover:text-mochi-coral hover:drop-shadow-[0_0_10px_rgba(255,154,77,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mochi-accent/50 focus-visible:ring-offset-2"
+                class="{{ $padClass }} {{ $ringOffset }} rounded-lg text-white/70 transition duration-300 hover:text-mochi-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mochi-accent/50 focus-visible:ring-offset-2"
                 aria-label="Instagram"
             >
                 <svg class="{{ $iconClass }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -28,7 +28,7 @@
                 href="{{ $tiktok }}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="{{ $padClass }} {{ $ringOffset }} rounded-lg text-white/70 transition duration-300 hover:text-mochi-coral hover:drop-shadow-[0_0_10px_rgba(255,154,77,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mochi-accent/50 focus-visible:ring-offset-2"
+                class="{{ $padClass }} {{ $ringOffset }} rounded-lg text-white/70 transition duration-300 hover:text-mochi-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mochi-accent/50 focus-visible:ring-offset-2"
                 aria-label="TikTok"
             >
                 <svg class="{{ $iconClass }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

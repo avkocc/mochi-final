@@ -30,7 +30,7 @@ class BlockStorefrontDuringMaintenance
     {
         $path = $request->path();
 
-        if ($path === 'up' || $path === 'sitemap.xml' || $path === 'robots.txt') {
+        if (in_array($path, ['up', 'sitemap.xml', 'robots.txt', 'manifest.webmanifest', 'admin-manifest.webmanifest', 'sw.js'], true)) {
             return true;
         }
 
@@ -42,7 +42,14 @@ class BlockStorefrontDuringMaintenance
             return true;
         }
 
-        if (str_starts_with($path, 'livewire/')) {
+        // Livewire 4 hängt einen Kenner an („livewire-ebef74b6/update“). Früher stand hier nur „livewire/“ –
+        // dadurch schlug im Wartungsmodus jede Livewire-Anfrage fehl, auch die Admin-Anmeldung.
+        if (str_starts_with($path, 'livewire')) {
+            return true;
+        }
+
+        // Angemeldete Admins sehen den Shop trotz Wartung (zum Prüfen vor dem Freischalten).
+        if ($request->user()?->isAdmin()) {
             return true;
         }
 

@@ -33,6 +33,10 @@ class Login extends BaseLogin
 
         $authProvider = $authGuard->getProvider(); /** @phpstan-ignore-line */
         $credentials = $this->getCredentialsFromFormData($data);
+        // Groß-/Kleinschreibung und Leerzeichen dürfen die Anmeldung nicht verhindern (siehe User::email()).
+        if (isset($credentials['email']) && is_string($credentials['email'])) {
+            $credentials['email'] = mb_strtolower(trim($credentials['email']));
+        }
 
         $user = $authProvider->retrieveByCredentials($credentials);
 
