@@ -25,6 +25,18 @@ class User extends Authenticatable implements FilamentUser, PasskeyUser
     /**
      * @return array<string, string>
      */
+    /**
+     * E-Mail-Adressen immer klein und ohne Leerzeichen speichern. SQLite vergleicht Text mit
+     * Groß-/Kleinschreibung: war ein Konto als „Mochi…@gmail.com“ angelegt, scheiterte die
+     * Anmeldung mit „mochi…@gmail.com“ – je nach Gerät, weil Handys den ersten Buchstaben groß schreiben.
+     */
+    protected function email(): \Illuminate\Database\Eloquent\Casts\Attribute
+    {
+        return \Illuminate\Database\Eloquent\Casts\Attribute::make(
+            set: static fn (?string $value): ?string => $value === null ? null : mb_strtolower(trim($value)),
+        );
+    }
+
     protected function casts(): array
     {
         return [

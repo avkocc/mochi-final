@@ -48,6 +48,22 @@ class StorefrontMaintenanceTest extends TestCase
         $this->assertAuthenticatedAs($admin);
     }
 
+    public function test_admin_login_ignores_upper_case_and_spaces_in_email(): void
+    {
+        Setting::set('storefront_maintenance', false, 'boolean');
+        $admin = User::factory()->admin()->create(['email' => 'Mochicardsp@Gmail.com', 'password' => bcrypt('geheim-12345')]);
+        $this->assertSame('mochicardsp@gmail.com', $admin->fresh()->email);
+
+        foreach (['mochicardsp@gmail.com', ' Mochicardsp@gmail.com ', 'MOCHICARDSP@GMAIL.COM'] as $typed) {
+            auth()->logout();
+            Livewire::test(Login::class)
+                ->fillForm(['email' => $typed, 'password' => 'geheim-12345'])
+                ->call('authenticate')
+                ->assertHasNoFormErrors();
+            $this->assertAuthenticatedAs($admin);
+        }
+    }
+
     public function test_logged_in_admin_still_sees_the_shop(): void
     {
         $this->actingAs(User::factory()->admin()->create())->get('/shop')->assertOk();
