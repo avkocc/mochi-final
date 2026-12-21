@@ -22,7 +22,7 @@ jobs:
       - name: Tests
         run: |
           mkdir -p /tmp/report
-          composer update --with-all-dependencies --no-interaction --prefer-dist > /tmp/report/composer.txt 2>&1 || true
+          composer install --no-interaction --prefer-dist > /tmp/report/composer.txt 2>&1 || true
           if ! git diff --quiet composer.lock; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

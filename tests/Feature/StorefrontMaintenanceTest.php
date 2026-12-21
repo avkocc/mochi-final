@@ -48,20 +48,33 @@ class StorefrontMaintenanceTest extends TestCase
         $this->assertAuthenticatedAs($admin);
     }
 
-    public function test_admin_login_ignores_upper_case_in_email(): void
+    public function test_email_is_stored_in_lower_case(): void
+    {
+        $admin = User::factory()->admin()->create(['email' => ' Mochicardsp@Gmail.com ']);
+        $this->assertSame('mochicardsp@gmail.com', $admin->fresh()->email);
+    }
+
+    public function test_admin_login_works_with_lower_case_email_for_mixed_case_account(): void
+    {
+        $this->assertLoginWorks('Mochicardsp@gmail.com', 'mochicardsp@gmail.com');
+    }
+
+    public function test_admin_login_works_with_upper_case_email(): void
+    {
+        $this->assertLoginWorks('mochicardsp@gmail.com', 'MOCHICARDSP@GMAIL.COM');
+    }
+
+    private function assertLoginWorks(string $stored, string $typed): void
     {
         Setting::set('storefront_maintenance', false, 'boolean');
-        $admin = User::factory()->admin()->create(['email' => 'Mochicardsp@Gmail.com', 'password' => bcrypt('geheim-12345')]);
-        $this->assertSame('mochicardsp@gmail.com', $admin->fresh()->email);
+        $admin = User::factory()->admin()->create(['email' => $stored, 'password' => bcrypt('geheim-12345')]);
 
-        foreach (['mochicardsp@gmail.com', 'MOCHICARDSP@GMAIL.COM', 'Mochicardsp@gmail.com'] as $typed) {
-            $this->app['auth']->forgetGuards();
-            Livewire::test(Login::class)
-                ->fillForm(['email' => $typed, 'password' => 'geheim-12345'])
-                ->call('authenticate')
-                ->assertHasNoFormErrors();
-            $this->assertAuthenticatedAs($admin);
-        }
+        Livewire::test(Login::class)
+            ->fillForm(['email' => $typed, 'password' => 'geheim-12345'])
+            ->call('authenticate')
+            ->assertHasNoFormErrors();
+
+        $this->assertAuthenticatedAs($admin);
     }
 
     public function test_logged_in_admin_still_sees_the_shop(): void
